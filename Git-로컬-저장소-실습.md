@@ -336,7 +336,7 @@ Date:   Wed May 1 16:11:37 2024 +0900
 ```mermaid
 gitGraph
    commit id: "0621585"
-   commit id: "HEAD: 593459e"
+   commit id: "593459e" tag: "HEAD"
 ```
 
 ## 현재 확정 최종본과 직전 커밋본 비교
@@ -430,7 +430,7 @@ HEAD is now at 756741f 스타일시트 추가
 ```mermaid
 gitGraph
    commit id: "0621585"
-   commit id: "593459e" type: HIGHLIGHT tag: "v1.0 HEAD"
+   commit id: "593459e" type: HIGHLIGHT tag: "HEAD v1.0"
 ```
 
 
@@ -440,7 +440,7 @@ gitGraph
 0621585 인덱스 페이지 추가
 ```
 
-> 깔끔히 되살아 납니다.
+> 깔끔히 되살아 납니다!
 
 # 실습한 명령어 요약
 
