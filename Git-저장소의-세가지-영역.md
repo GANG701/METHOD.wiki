@@ -54,10 +54,10 @@ graph LR
     end
 
     subgraph Stage
-        st[스테이징 영역]
+        st[인덱스(스테이지)]
     end
 
-    subgraph 히스토리
+    subgraph 저장소(히스토리)
         c1[커밋 1]
         c2[커밋 2]
         c3[커밋 3]
