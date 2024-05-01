@@ -391,7 +391,7 @@ index 0000000..3c27d62
 ```mermaid
 gitGraph
    commit id: "0621585"
-   commit id: "HEAD: 593459e" tag: "v1.0" type: HIGHLIGHT
+   commit id: "HEAD: 593459e" type: HIGHLIGHT tag: "v1.0"
 ```
 
 ## 특정 커밋 버전으로 되돌리기
@@ -430,8 +430,9 @@ HEAD is now at 756741f 스타일시트 추가
 ```mermaid
 gitGraph
    commit id: "0621585" 
-   commit id: "HEAD: 593459e" tag: "v1.0" type: HIGHLIGHT
+   commit id: "HEAD: 593459e" type: HIGHLIGHT tag: "v1.0" 
 ```
+
 
 ```plain
 ➜ git log --oneline
