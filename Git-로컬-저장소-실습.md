@@ -2,7 +2,7 @@
 
 * 다양한 Git 전용 GUI 툴 존재.
 * 사실상 모든 개발 환경(IDE, 코드에디터)에 git이 기본 포함돼 있다.
-* 아무래도 CLI 툴은 오리지널. 개념을 익히기 가장 좋다.
+* 아무래도 CLI 툴이 오리지널이고, 개념을 익히기 가장 좋다.
  
 ## 버전 확인
 
@@ -30,7 +30,7 @@ $ cd hello-git
 
 ## Git 저장소 초기화
 
-```sh
+```plain
 $ git init
 Initialized empty Git repository in /Users/dhk/hello-git
 ```
@@ -76,6 +76,15 @@ nothing added to commit but untracked files present (use "git add" to track)
 
 > git이 아직 모르는 index.html이 있다고 알려줍니다.
 
+```mermaid
+sequenceDiagram
+    participant Working as 작업 디렉터리
+    participant Index as 인덱스(스테이지)
+    participant History as 저장소(히스토리)
+   
+    Working->>Working: index.html 새로 작성
+```
+
 ## 인덱스(스테이지) 영역에 추가
 
 ```sh
@@ -103,7 +112,8 @@ sequenceDiagram
     participant Working as 작업 디렉터리
     participant Index as 인덱스(스테이지)
     participant History as 저장소(히스토리)
-   
+
+    Working->>Working: index.html 새로 작성   
     Working->>Index: git add index.html
 ```
 
@@ -126,6 +136,7 @@ sequenceDiagram
     participant Index as 인덱스(스테이지)
     participant History as 저장소(히스토리)
  
+    Working->>Working: index.html 새로 작성
     Working->>Index: git add index.html 
     Index->>History: git commit -m "인덱스 페이지 추가"
 ```
@@ -214,30 +225,91 @@ sequenceDiagram
     participant Index as 인덱스(스테이지)
     participant History as 저장소(히스토리)
  
-    Working->>Working: index.html변경됨 
+    Working->>Working: index.html변경됨 modified
+    Working->>Working: main.css 새로 생김
 ```
 
+> git이 index.html 변경 내역은 감지했지만, 아직 스테이지 영역에 들어가지는 않았습니다. 
+> main.css 파일이 생겼지만, git은 이를 어찌할 줄 모르는 상태입니다.
 
 
-
-
-
-
-
-
-
-
-
+## 현재 작업 디렉터리가 달라진 점
 
 ```sh
-$ git version
+$ git diff
+diff --git a/index.html b/index.html
+index b7c1897..840984d 100644
+```
+```diff
+--- a/index.html
++++ b/index.html
+@@ -1,4 +1,7 @@
+ <html>
++<head>
++  <link rel="stylesheet" type="text/css" href="main.css">
++</head>
+ <body>
+ <h1>Hello Git</h1>
+ </body>
 ```
 
-```sh
-$ git version
-```
+> 어떤 파일이 라인 단위로 어떻게 바뀌었는지 알 수 있습니다.
+
+## 변경분 스테이징!
 
 ```sh
-$ git version
+$ git add index.html main.css
+```
+
+> 조용히 index.html의 변경분과, 새로운 main.css 파일이 스테이징 영역에 들어갑니다.
+
+## 현재 상태는?
+
+```plain
+git status
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   index.html
+	new file:   main.css
+```
+
+```mermaid
+sequenceDiagram
+    participant Working as 작업 디렉터리
+    participant Index as 인덱스(스테이지)
+    participant History as 저장소(히스토리)
+
+    Working->>Working: index.html변경됨 modified
+    Working->>Working: main.css 새로 생김
+    Working->>Index: git add index.html (modified)
+    Working->>Index: git add main.css (new file)
+```
+
+> index.html은 변경됐고, main.css는 새로운 파일입니다.
+
+## 두번째 커밋
+
+```plain
+$ git commit -m "스타일시트 추가"
+[main 756741f] 스타일시트 추가
+ 2 files changed, 7 insertions(+)
+ create mode 100644 main.css 
+```
+
+> 이번 커밋에는 파일 2개가 바뀌었고, 7줄이 추가됐습니다.
+
+
+```mermaid
+sequenceDiagram
+    participant Working as 작업 디렉터리
+    participant Index as 인덱스(스테이지)
+    participant History as 저장소(히스토리)
+ 
+    Working->>Working: index.html변경됨 modified
+    Working->>Working: main.css 새로 생김
+    Working->>Index: git add index.html (modified)
+    Working->>Index: git add main.css (new file)
+    Index->>History: git commit -m "스타일시트 추가" 
 ```
 
