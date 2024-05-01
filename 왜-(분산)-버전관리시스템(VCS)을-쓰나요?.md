@@ -28,3 +28,26 @@
 * 거의 모든 작업을 로컬에서 (오프라인으로) 할 수 있음
 * 강력한 브랜치 관리 기능
 
+## "분산" 버전 관리 시스템
+
+```mermaid
+sequenceDiagram
+    participant LocalA as 개발자A 로컬저장소
+    participant GitHub as GitHub 리모트저장소
+    participant LocalB as 개발자B 로컬저장소
+
+    LocalA->>GitHub: git push
+    GitHub->>LocalB: git pull
+    LocalB->>GitHub: git push
+    GitHub->>LocalA: git pull
+```
+
+* 각각의 저장소가 완전체
+
+## "분산" 버전관리시스템의 가치
+
+* 네트워크 오프라인 작업 OK
+* 로컬에 빠르고 가볍게 작업
+* 혼자만의 실험 브랜치 진행
+* 다른 사람에게 공유하기 전에 커밋을 정리정돈
+
