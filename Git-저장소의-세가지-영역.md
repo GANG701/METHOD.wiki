@@ -1,3 +1,23 @@
+## 작업 공간 
+
+* Working Tree, Working Directory
+* 평소 개발하는 소스코드가 위치한 프로젝트 루트 디렉터리
+
+```sh
+➜ tree
+.
+├── README.md
+├── index.html
+└── main.css
+
+1 directory, 3 files
+```
+
+### 인덱스와 히스토리는..
+
+* 작업 디렉터리 내에 `.git` 디렉터리 안에 잘 관리 보관됨.
+
+
 ## 작업 공간, 인덱스, 그리고 저장소
 
 ```mermaid
