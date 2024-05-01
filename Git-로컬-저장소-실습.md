@@ -442,6 +442,10 @@ gitGraph
 
 > 깔끔히 되살아 납니다!
 
+## One more thing...
+
+* https://hatemogi.github.com/git-intro-2024
+
 # 실습한 명령어 요약
 
 | 명령어 | 하는일 |
