@@ -3,5 +3,6 @@
 * 프로젝트 관리
 * 풀 리퀘스트, 리뷰
 * 깃허브 액션: 지속적 통합(Continuous Integration)
-* 위키 페이지
+* 위키페이지
+* GitHub Pages
 * 등등등
