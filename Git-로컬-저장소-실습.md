@@ -174,10 +174,8 @@ Date:   Wed May 1 16:11:37 2024 +0900
 
 ## main.css 파일 하나 더 추가
 
-```sh
-➜ cat > main.css
-```
 ```css
+➜ cat > main.css
 h1 {
   background-color: black;
   color: white;
@@ -253,7 +251,7 @@ index b7c1897..840984d 100644
 
 > 어떤 파일이 라인 단위로 어떻게 바뀌었는지 알 수 있습니다.
 
-## 변경분 스테이징!
+## 변경분 스테이지에 올리기!
 
 ```sh
 ➜ git add index.html main.css
@@ -393,7 +391,7 @@ index 0000000..3c27d62
 ```mermaid
 gitGraph
    commit id: "0621585"
-   commit id: "HEAD: 593459e" tag: "v1.0"
+   commit id: "HEAD: 593459e" tag: "v1.0" type: HIGHLIGHT
 ```
 
 ## 특정 커밋 버전으로 되돌리기
@@ -407,18 +405,20 @@ HEAD is now at 0621585 인덱스 페이지 추가
 > 이 경우 HEAD^. 즉 HEAD 직전 커밋으로 이동시키면서 
 > --hard옵션으로 작업디렉터리 내용도 바꾸어달라고 요청했습니다.
 
-## 현재 저장소 상태 확인
-
-```plain
-➜ git reset --hard HEAD^
-0621585 (HEAD -> main) 인덱스 페이지 추가
+```mermaid
+gitGraph
+   commit id: "HEAD: 0621585" type: HIGHLIGHT
+   commit id: "593459e" tag: "v1.0"
 ```
-> 어? main.css작업 내역이 사라졌습니다.
+
+## 현재 저장소 상태 확인
 
 ```plain
 ➜ git log --oneline
 0621585 (HEAD -> main) 인덱스 페이지 추가
 ```
+
+> 어? main.css작업 내역이 사라졌습니다.
 
 ## 걱정 말고 되살려 봅니다
 
@@ -427,11 +427,19 @@ HEAD is now at 0621585 인덱스 페이지 추가
 HEAD is now at 756741f 스타일시트 추가
 ```
 
+```mermaid
+gitGraph
+   commit id: "0621585" 
+   commit id: "HEAD: 593459e" tag: "v1.0" type: HIGHLIGHT
+```
+
 ```plain
 ➜ git log --oneline
 756741f (HEAD -> main, tag: v1.0) 스타일시트 추가
 0621585 인덱스 페이지 추가
 ```
+
+> 깔끔히 되살아 납니다.
 
 # 실습한 명령어 요약
 
