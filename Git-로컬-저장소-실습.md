@@ -336,7 +336,7 @@ Date:   Wed May 1 16:11:37 2024 +0900
 ```mermaid
 gitGraph
    commit id: "0621585"
-   commit id: "593459e" tag: "HEAD"
+   commit id: "593459e" type: HIGHLIGHT tag: "HEAD"
 ```
 
 ## 현재 확정 최종본과 직전 커밋본 비교
