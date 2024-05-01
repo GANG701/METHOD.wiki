@@ -44,3 +44,26 @@ stateDiagram-v2
   LOCAL --> REMOTE : git push
   REMOTE --> LOCAL : git pull
 ```
+
+## 커밋 이력이 남는 과정
+
+```mermaid
+graph LR
+    subgraph Worktree
+        wt[작업 디렉터리]
+    end
+
+    subgraph Stage
+        st[스테이징 영역]
+    end
+
+    subgraph 히스토리
+        c1[커밋 1]
+        c2[커밋 2]
+        c3[커밋 3]
+        c1 --> c2 --> c3
+    end
+
+    wt --추적할 파일--> st
+    st --커밋--> c3
+```
