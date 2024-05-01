@@ -429,7 +429,7 @@ HEAD is now at 756741f 스타일시트 추가
 
 ```mermaid
 gitGraph
-   commit id: "0621585" 
+   commit id: "0621585"
    commit id: "HEAD: 593459e" type: HIGHLIGHT tag: "v1.0" 
 ```
 
