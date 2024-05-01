@@ -444,7 +444,7 @@ gitGraph
 
 ## One more thing...
 
-* https://hatemogi.github.com/git-intro-2024/
+* https://hatemogi.github.io/git-intro-2024/
 
 # 실습한 명령어 요약
 
