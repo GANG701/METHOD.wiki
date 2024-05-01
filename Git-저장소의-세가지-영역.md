@@ -45,7 +45,7 @@ stateDiagram-v2
   REMOTE --> LOCAL : git pull
 ```
 
-## 커밋 이력이 남는 과정
+## 커밋 이력이 쌓이는 과정
 
 ```mermaid
 graph LR
