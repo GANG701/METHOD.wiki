@@ -31,20 +31,6 @@ sequenceDiagram
     Index->>History: 커밋(commit) 기록
 ```
 
-## 작업 공간, 로컬 저장소, 그리고 원격 저장소
-
-```mermaid
-stateDiagram-v2
-  state "작업 디렉터리" as DIR
-  state "Local Repository" as LOCAL
-  state "Remote Repository" as REMOTE
-  DIR --> Index : git add
-  Index --> LOCAL : git commit
-  LOCAL --> DIR : git reset
-  LOCAL --> REMOTE : git push
-  REMOTE --> LOCAL : git pull
-```
-
 ## 커밋 이력이 쌓이는 과정
 
 ```mermaid
