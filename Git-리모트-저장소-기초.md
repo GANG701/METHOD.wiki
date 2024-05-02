@@ -30,18 +30,21 @@ stateDiagram-v2
   REMOTE --> LOCAL : git pull
 ```
 
-## 개발자A, 개발자B, 리모트 저장소
+## 개발자ABC, 리모트 저장소
 
 ```mermaid
 sequenceDiagram
     participant LocalA as 개발자A 로컬저장소
     participant GitHub as GitHub 리모트저장소
     participant LocalB as 개발자B 로컬저장소
+    participant LocalC as 개발자C 로컬저장소
 
     LocalA->>GitHub: git push
+    GitHub->>LocalC: git pull
     GitHub->>LocalB: git pull
     LocalB->>GitHub: git push
     GitHub->>LocalA: git pull
+    LocalC-->>GitHub: git push
 ```
 
 * 보통은 리모트 저장소가 **공동 작업의 기준점** 역할
