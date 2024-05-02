@@ -2,7 +2,7 @@
 
 * 저장소 히스토리가 원격 어딘가에 존재
 * GitHub, GitLab, BitBucket 등 서비스 이용.
-* 사실상 Microsoft의 GitHub가 원조이자 산업 표준
+* 사실상 Microsoft의 GitHub가 원조 & 산업표준
 
 ## 리모트저장소 관련 기본 명령어
 
