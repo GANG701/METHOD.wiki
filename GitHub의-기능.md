@@ -4,5 +4,6 @@
 * 풀 리퀘스트, 리뷰
 * GitHub Actions: 지속적 통합(Continuous Integration)
 * 위키페이지
+* [마크다운 문서 작성](https://github.com/hatemogi/git-intro-2024/issues/3)
 * GitHub Pages
 * 등등등
